@@ -107,7 +107,6 @@ and to use a specific Python version and environment name, run
 ```bash
 pixi add  --frozen --feature pyXY python=X.Y
 pixi workspace environment add {{ cookiecutter.package_name }}-pyXY --feature pyXY --feature dev --feature jupyter
-pixi add --pypi --editable --no-install --frozen "{{ cookiecutter.package_name }} @ file://$(pwd)"
 pixi install -e {{ cookiecutter.package_name }}-pyXY
 pixi run -e {{ cookiecutter.package_name }}-pyXY setup-pre-commit
 
