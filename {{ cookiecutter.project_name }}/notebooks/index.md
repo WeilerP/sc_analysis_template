@@ -99,7 +99,7 @@ pixi install
 pixi run setup-pre-commit
 
 # Optional: Add jupyter kernel
-pixi run ipython kernel install --user --env ~/.pixi/envs/default --name {{ cookiecutter.package_name }} --display-name "{{ cookiecutter.package_name }}"
+pixi run python -m ipykernel install --user --name {{ cookiecutter.package_name }} --display-name "{{ cookiecutter.package_name }}"
 ```
 
 and to use a specific Python version and environment name, run
