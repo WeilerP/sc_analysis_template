@@ -1,3 +1,7 @@
+## Summary
+
+<!-- 1–3 sentences explaining what this PR does and why -->
+
 ## Changes
 
 <!-- Remove section if this PR does not change an existing feature -->
