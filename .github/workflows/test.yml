@@ -72,6 +72,9 @@ jobs:
             pre-commit-${{ runner.os }}-r${{ steps.setup-r.outputs.installed-r-version }}-py${{
             steps.setup-python.outputs.python-version }}-${{ steps.calendar-week.outputs.week }}-${{
             hashFiles('*/.pre-commit-config.yaml') }}
+          restore-keys: >-
+            pre-commit-${{ runner.os }}-r${{ steps.setup-r.outputs.installed-r-version }}-py${{
+            steps.setup-python.outputs.python-version }}-${{ steps.calendar-week.outputs.week }}-
 
       - name: Smoke-test pre-commit hooks
         working-directory: /tmp/cc-out/example-analysis
