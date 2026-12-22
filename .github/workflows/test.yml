@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Setup Python 3.14
+        id: setup-python
         uses: actions/setup-python@v6
         with:
           python-version: "3.14"
@@ -30,6 +31,7 @@ jobs:
           use-public-rspm: true
 
       - name: Install system dependencies for R packages
+        timeout-minutes: 5
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake libcurl4-openssl-dev libnode-dev pandoc
@@ -55,6 +57,20 @@ jobs:
           git config user.email "barcode@doubletsnotfound.dev"
           git add -A
           git commit -m "chore: initialize generated project for hook smoke test"
+
+      - name: Get calendar week
+        id: calendar-week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pre-commit hook environments
+        # The calendar week forces a weekly fresh install, so unpinned hook dependencies cannot go stale.
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pre-commit
+          key: >-
+            pre-commit-${{ runner.os }}-r${{ steps.setup-r.outputs.installed-r-version }}-py${{
+            steps.setup-python.outputs.python-version }}-${{ steps.calendar-week.outputs.week }}-${{
+            hashFiles('*/.pre-commit-config.yaml') }}
 
       - name: Smoke-test pre-commit hooks
         working-directory: /tmp/cc-out/Example Analysis
