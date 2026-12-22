@@ -17,6 +17,7 @@ You'll be prompted for:
 - `package_description`, `author_name`, `author_email`
 - `github_username`: your personal GitHub account
 - `github_namespace`: the account or organization the repo will live under (defaults to `github_username`)
+- `github_repo_name`: name of the GitHub repository and the generated directory (derived from `project_name`, editable)
 
 ## After generation
 
@@ -33,11 +34,11 @@ If `cruft update` produces `.rej` files, resolve the conflicts by hand and remov
 
 ## Developing the template
 
-Everything a generated project gets lives under `{{ cookiecutter.project_name }}/`; `cookiecutter.json` defines the prompted variables, and `hooks/pre_gen_project.py` / `hooks/post_gen_project.py` run before/after generation. To test a change:
+Everything a generated project gets lives under `{{ cookiecutter.github_repo_name }}/`; `cookiecutter.json` defines the prompted variables, and `hooks/pre_gen_project.py` / `hooks/post_gen_project.py` run before/after generation. To test a change:
 
 ```bash
 uvx cruft create . --no-input --output-dir /tmp/cc-out
-cd "/tmp/cc-out/Example Analysis"
+cd /tmp/cc-out/example-analysis
 uv sync --all-groups && uv run pre-commit run --all-files
 ```
 

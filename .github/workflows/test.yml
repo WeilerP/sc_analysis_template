@@ -44,14 +44,14 @@ jobs:
         run: uvx cruft create . --no-input --output-dir /tmp/cc-out
 
       - name: Sync dependencies
-        working-directory: /tmp/cc-out/Example Analysis
+        working-directory: /tmp/cc-out/example-analysis
         run: uv sync --all-groups
 
       - name: Initialize git repo for pre-commit
         # pre-commit (and the generated project's own sync-readme-to-index hook,
         # which calls `git show HEAD:...`) need real git metadata to run at all —
         # `cruft create` writes plain files, it doesn't initialize a repo.
-        working-directory: /tmp/cc-out/Example Analysis
+        working-directory: /tmp/cc-out/example-analysis
         run: |
           git init
           git config user.name "Barcode McWhitelist"
@@ -74,11 +74,11 @@ jobs:
             hashFiles('*/.pre-commit-config.yaml') }}
 
       - name: Smoke-test pre-commit hooks
-        working-directory: /tmp/cc-out/Example Analysis
+        working-directory: /tmp/cc-out/example-analysis
         run: uv run pre-commit run --all-files
         env:
           RENV_CONFIG_CACHE_ENABLED: "FALSE"
 
       - name: Build the demo book
-        working-directory: /tmp/cc-out/Example Analysis/notebooks
+        working-directory: /tmp/cc-out/example-analysis/notebooks
         run: uv run jupyter-book build --html

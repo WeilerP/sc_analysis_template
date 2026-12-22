@@ -17,7 +17,7 @@ from pathlib import Path
 # silently overwritten.
 LOCAL_MARKER = "  - repo: local\n"
 ROOT_CONFIG = Path(".pre-commit-config.yaml")
-BODY_CONFIG = Path("{{ cookiecutter.project_name }}/.pre-commit-config.yaml")
+BODY_CONFIG = Path("{{ cookiecutter.github_repo_name }}/.pre-commit-config.yaml")
 
 
 def split_at_local(text):
