@@ -122,6 +122,13 @@ pixi run -e {{ cookiecutter.distribution_name }}-pyXY run-pre-commit
 
 for an environment with a specific name; otherwise, omit the `-e` part.
 
+## Updating {{ cookiecutter.project_name }} with template changes
+
+```bash
+uvx cruft check    # is this project behind the template?
+uvx cruft update   # apply template changes; writes *.rej files only on conflict
+```
+
 ## Package utilities
 
 `{{ cookiecutter.package_name }}` exposes a few helper functions used throughout the notebooks/scripts:
