@@ -106,18 +106,18 @@ and to use a specific Python version and environment name, run
 
 ```bash
 pixi add  --frozen --feature pyXY python=X.Y
-pixi workspace environment add {{ cookiecutter.package_name }}-pyXY --feature pyXY --feature dev --feature jupyter
-pixi install -e {{ cookiecutter.package_name }}-pyXY
-pixi run -e {{ cookiecutter.package_name }}-pyXY setup-pre-commit
+pixi workspace environment add {{ cookiecutter.distribution_name }}-pyXY --feature pyXY --feature dev --feature jupyter
+pixi install -e {{ cookiecutter.distribution_name }}-pyXY
+pixi run -e {{ cookiecutter.distribution_name }}-pyXY setup-pre-commit
 
 # Optional: Add jupyter kernel
-pixi run -e {{ cookiecutter.package_name }}-pyXY python -m ipykernel install --user --name {{ cookiecutter.package_name }}-pyXY --display-name {{ cookiecutter.package_name }}-pyX.Y
+pixi run -e {{ cookiecutter.distribution_name }}-pyXY python -m ipykernel install --user --name {{ cookiecutter.package_name }}-pyXY --display-name {{ cookiecutter.package_name }}-pyX.Y
 ```
 
 To run pre-commit hooks, use
 
 ```bash
-pixi run -e {{ cookiecutter.package_name }}-pyXY run-pre-commit
+pixi run -e {{ cookiecutter.distribution_name }}-pyXY run-pre-commit
 ```
 
 for an environment with a specific name; otherwise, omit the `-e` part.
