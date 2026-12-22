@@ -19,7 +19,7 @@ repos:
         # pyproject-fmt is not aware of Jinja token names, so normalizing names with PEP 503 corrupts `project.name`
         # The rendered pyproject.toml in a generated project is unaffected because its own `.pre-commit-config.yaml`
         # runs this hook on rendered text.
-        exclude: '^\{\{ cookiecutter\.project_name \}\}/pyproject\.toml$'
+        exclude: '^\{\{ cookiecutter\.github_repo_name \}\}/pyproject\.toml$'
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.15.11
     hooks:
@@ -70,10 +70,10 @@ repos:
         language: fail
         files: '.*\.rej$'
       - id: sync-readme-to-index
-        name: "Sync {{ cookiecutter.project_name }}/README.md -> notebooks/index.md (3-way merge on conflict)"
-        entry: bash -c 'cd "{{ cookiecutter.project_name }}" && ./.sync_readme_to_index.sh'
+        name: "Sync {{ cookiecutter.github_repo_name }}/README.md -> notebooks/index.md (3-way merge on conflict)"
+        entry: bash -c 'cd "{{ cookiecutter.github_repo_name }}" && ./.sync_readme_to_index.sh'
         language: system
-        files: '^\{\{ cookiecutter\.project_name \}\}/(README\.md|notebooks/index\.md)$'
+        files: '^\{\{ cookiecutter\.github_repo_name \}\}/(README\.md|notebooks/index\.md)$'
         pass_filenames: false
       - id: check-import-calls
         name: Check _import(...) bootstrap calls are internally consistent
@@ -81,8 +81,8 @@ repos:
         language: system
         types_or: [python, jupyter]
       - id: sync-precommit-config
-        name: "Sync non-local pre-commit hooks from {{ cookiecutter.project_name }}/.pre-commit-config.yaml"
+        name: "Sync non-local pre-commit hooks from {{ cookiecutter.github_repo_name }}/.pre-commit-config.yaml"
         entry: python3 hooks/_sync_precommit_configs.py
         language: system
-        files: '^(\.pre-commit-config\.yaml|\{\{ cookiecutter\.project_name \}\}/\.pre-commit-config\.yaml)$'
+        files: '^(\.pre-commit-config\.yaml|\{\{ cookiecutter\.github_repo_name \}\}/\.pre-commit-config\.yaml)$'
         pass_filenames: false
