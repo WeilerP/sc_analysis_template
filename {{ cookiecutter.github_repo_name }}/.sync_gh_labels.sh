@@ -26,7 +26,7 @@ labels=(
   "feature|0e8a16|New functionality that does not yet exist"
   "enhancement|a2eeef|Improvement to existing functionality"
   "refactor|008672|Refactor without any behavioral changes."
-  "chore|7057ff|Generic maintenance"
+  "chore|7057ff|General maintenance"
   "performance|ae9969|Speed/memory/scalability"
   "debugging|d93f0b|Something is not behaving as expected; root cause not yet known"
   "research|5319e7|Open design/methodology question, no observed anomaly"
