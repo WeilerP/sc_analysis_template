@@ -17,6 +17,7 @@ You'll be prompted for:
 - `package_description`, `author_name`, `author_email`
 - `github_username`: your personal GitHub account
 - `github_namespace`: the account or organization the repo will live under (defaults to `github_username`)
+- `github_repo_name`: name of the GitHub repository and the generated directory (derived from `project_name`, editable)
 
 ## After generation
 
